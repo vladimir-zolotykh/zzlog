@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Saver</title>
+</head>
+<body>
+    <h1>Save a word</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+
+    <h2>Saved words:</h2>
+    <ul>
+        {% for w in words %}
+            <li>{{ w.text }}</li>
+        {% empty %}
+            <li>No words saved yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

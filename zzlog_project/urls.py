@@ -16,12 +16,13 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 
 # from zzlog_app.views import home
 from timestamp.views import time_view
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", time_view, name="time_view"),
+    # path("", time_view, name="time_view"),
+    path("", include("timestamp.urls")),
 ]
