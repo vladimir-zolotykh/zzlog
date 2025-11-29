@@ -19,7 +19,7 @@ from django.contrib import admin
 from django.urls import path
 
 # from zzlog_app.views import home
-from zzlog_app.views import time_view
+from timestamp.views import time_view
 
 urlpatterns = [
     path("admin/", admin.site.urls),

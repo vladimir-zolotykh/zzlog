@@ -21,4 +21,4 @@ def time_view(request):
     else:
         form = TimeForm()
 
-    return render(request, "zzlog_app/form.html", {"form": form})
+    return render(request, "timestamp/form.html", {"form": form})

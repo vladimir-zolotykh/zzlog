@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class ZzlogAppConfig(AppConfig):
+class TimestampConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "zzlog_app"
+    name = "timestamp"
