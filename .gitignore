@@ -1,0 +1,10 @@
+.emacs.desktop*
+db.sqlite3
+zzlog_app/__init__.py
+zzlog_app/__pycache__/
+zzlog_app/admin.py
+zzlog_app/migrations/
+zzlog_app/models.py
+zzlog_app/tests.py
+zzlog_project/__init__.py
+zzlog_project/__pycache__/
