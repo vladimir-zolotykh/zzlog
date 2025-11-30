@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pee Logger</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f0f8ff; }
+        button { 
+            font-size: 48px; 
+            padding: 40px 80px; 
+            background: #ffd700; 
+            border: none; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        button:hover { background: #ffb700; }
+        button:active { transform: scale(0.95); }
+        .log { margin-top: 50px; }
+        .entry { font-size: 18px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Pee Logger</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Pee</button>
+    </form>
+
+    <div class="log">
+        <h2>History (latest first)</h2>
+        {% for log in logs %}
+            <div class="entry">{{ log.timestamp|date:"Y-m-d H:i:s" }}</div>
+        {% empty %}
+            <p>No pees logged yet.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

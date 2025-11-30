@@ -1,24 +1,13 @@
 # zzlog_app/views.py
-from django.http import HttpResponse
-from django.shortcuts import render
-from django import forms
+from django.shortcuts import render, redirect
+from django.utils import timezone
+from .models import PeeLog
 
 
-# def home(request):
-#     return HttpResponse("<h1>Hello World from zzlog_app! 🚀</h1>")
-
-
-class TimeForm(forms.Form):
-    time = forms.CharField(label="Time", max_length=100)
-
-
-def time_view(request):
+def home(request):
     if request.method == "POST":
-        form = TimeForm(request.POST)
-        if form.is_valid():
-            value = form.cleaned_data["time"]
-            return HttpResponse(f"You entered: {value}")
-    else:
-        form = TimeForm()
+        PeeLog.objects.create()  # timestamp auto_now_add
+        return redirect("home")
 
-    return render(request, "timestamp/form.html", {"form": form})
+    logs = PeeLog.objects.all().order_by("-timestamp")
+    return render(request, "timestamp/index.html", {"logs": logs})
